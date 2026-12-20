@@ -16,7 +16,7 @@ public class AppConfiguration extends Configuration {
     private StartupLockConfiguration startupLock = new StartupLockConfiguration(null, null, null, null);
 
     @NotNull
-    private DynamoDbSettings dynamoDb = new DynamoDbSettings(null, null);
+    private DynamoDbSettings dynamoDb = DynamoDbSettings.ofDefaults();
 
     /// How long this instance pretends to take to start, while it holds the startup lock. Make it long enough to
     /// see other instances wait.

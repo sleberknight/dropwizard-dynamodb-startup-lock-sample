@@ -19,6 +19,11 @@ public record DynamoDbSettings(URI endpoint, String region) {
         }
     }
 
+    /// Real AWS, in the default region: no endpoint, and `us-east-1`.
+    public static DynamoDbSettings ofDefaults() {
+        return new DynamoDbSettings(null, null);
+    }
+
     boolean local() {
         return nonNull(endpoint);
     }
