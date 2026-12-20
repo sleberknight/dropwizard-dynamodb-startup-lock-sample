@@ -24,6 +24,9 @@
         <log4j.version>2.26.1</log4j.version>
         <dynamodb-startup-lock.version>0.1.0</dynamodb-startup-lock.version>
         <dynamodb-local.version>3.3.2</dynamodb-local.version>
+
+        <!-- The libraries are built for Java 17, but services run on Java 25, and so does this sample -->
+        <maven-compiler-plugin.java.release>25</maven-compiler-plugin.java.release>
     </properties>
 
     <dependencyManagement>
@@ -182,6 +185,10 @@
                             <classpathPrefix>lib/</classpathPrefix>
                             <mainClass>com.acme.startuplock.App</mainClass>
                         </manifest>
+                        <manifestEntries>
+                            <!-- DynamoDB Local loads a native SQLite library; without this, Java 24 and later warn about it -->
+                            <Enable-Native-Access>ALL-UNNAMED</Enable-Native-Access>
+                        </manifestEntries>
                     </archive>
                 </configuration>
             </plugin>
