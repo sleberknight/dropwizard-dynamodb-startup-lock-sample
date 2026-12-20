@@ -1,0 +1,33 @@
+# For a real DynamoDB table, using the default AWS credentials and region chains (an instance profile, AWS_PROFILE,
+# AWS_ACCESS_KEY_ID, and so on). Create the table first; see the README.
+
+server:
+  applicationConnectors:
+    - type: http
+      port: 0
+  adminConnectors:
+    - type: http
+      port: 0
+
+startupDelay: 10 seconds
+
+# No endpoint, so real AWS. The region is only needed if it is not us-east-1.
+dynamoDb:
+  region: us-east-1
+
+startupLock:
+  tableName: startup-lock-sample
+
+  # Use a key of your own, not the default kiwi-startup-lock-<ip address>, so that this test cannot interfere with
+  # real services that share the table
+  lockKey: kiwi-startup-lock-sample-aws-test
+  maxWait: 2 minutes
+
+logging:
+  level: INFO
+  loggers:
+    com.acme: INFO
+    org.kiwiproject.dynamodb.startuplock: INFO
+  appenders:
+    - type: console
+      logFormat: "%d{HH:mm:ss.SSS} %-5level [%thread] %logger{20}: %msg%n"

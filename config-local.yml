@@ -1,0 +1,35 @@
+# For DynamoDB Local. Start it first: java -jar target/dropwizard-dynamodb-startup-lock-sample-0.1.0-SNAPSHOT.jar dynamodb-local config-local.yml
+
+# Dynamic ports, like almost all real services
+server:
+  applicationConnectors:
+    - type: http
+      port: 0
+  adminConnectors:
+    - type: http
+      port: 0
+
+# How long each instance pretends to take to start, while holding the lock
+startupDelay: 10 seconds
+
+# With an endpoint, the sample uses DynamoDB Local; leave it out for real AWS (see config-aws.yml)
+dynamoDb:
+  endpoint: http://localhost:8000
+
+startupLock:
+  # Left out, the table is startup-lock-sample (App.DEFAULT_TABLE_NAME), like a base application's default
+  # tableName: startup-lock-sample
+
+  # Set explicitly because the default is based on this host's IP address, and some laptops resolve their own name to
+  # 127.0.0.1, which is rejected because every host would share it
+  lockKey: kiwi-startup-lock-sample-localhost
+  maxWait: 2 minutes
+
+logging:
+  level: INFO
+  loggers:
+    com.acme: INFO
+    org.kiwiproject.dynamodb.startuplock: INFO
+  appenders:
+    - type: console
+      logFormat: "%d{HH:mm:ss.SSS} %-5level [%thread] %logger{20}: %msg%n"
