@@ -13,7 +13,7 @@ public class AppConfiguration extends Configuration {
 
     /// All of it can be left out of the YAML: the lock is enabled, and the table name and lock key use the defaults.
     @NotNull
-    private StartupLockConfiguration startupLock = new StartupLockConfiguration(null, null, null, null);
+    private StartupLockConfiguration startupLock = StartupLockConfiguration.ofDefaults();
 
     @NotNull
     private DynamoDbSettings dynamoDb = DynamoDbSettings.ofDefaults();
