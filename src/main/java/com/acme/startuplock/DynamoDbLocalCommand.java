@@ -2,7 +2,6 @@ package com.acme.startuplock;
 
 import io.dropwizard.core.cli.ConfiguredCommand;
 import io.dropwizard.core.setup.Bootstrap;
-import java.util.concurrent.CountDownLatch;
 import lombok.extern.slf4j.Slf4j;
 import net.sourceforge.argparse4j.inf.Namespace;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
@@ -14,10 +13,10 @@ import software.amazon.awssdk.services.dynamodb.model.KeyType;
 import software.amazon.awssdk.services.dynamodb.model.ScalarAttributeType;
 import software.amazon.dynamodb.services.local.main.ServerRunner;
 
-/**
- * Runs an in-memory DynamoDB Local (no Docker needed) on the port of {@code dynamoDb.endpoint}, creates the lock
- * table in it, and keeps running until it is stopped. Start it once, then start the instances.
- */
+import java.util.concurrent.CountDownLatch;
+
+/// Runs an in-memory DynamoDB Local (no Docker needed) on the port of `dynamoDb.endpoint`, creates the lock
+/// table in it, and keeps running until it is stopped. Start it once, then start the instances.
 @Slf4j
 public class DynamoDbLocalCommand extends ConfiguredCommand<AppConfiguration> {
 

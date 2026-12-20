@@ -11,19 +11,15 @@ import org.kiwiproject.dynamodb.startuplock.StartupLockBundle;
 
 import java.util.Arrays;
 
-/**
- * Run several of these at once to watch {@link StartupLockBundle} make them start one at a time.
- */
+/// Run several of these at once to watch [StartupLockBundle] make them start one at a time.
 @Slf4j
 public class App extends Application<AppConfiguration> {
 
-    /** The name of this application, which is also the prefix of the owner name in the lock table. */
+    /// The name of this application, which is also the prefix of the owner name in the lock table.
     static final String APP_NAME = "startup-lock-sample";
 
-    /**
-     * The lock table when the YAML does not name one, as a base application would supply it for every service.
-     * It is shared by many applications, so unlike {@link #APP_NAME} it is not specific to this one.
-     */
+    /// The lock table when the YAML does not name one, as a base application would supply it for every service.
+    /// It is shared by many applications, so unlike [#APP_NAME] it is not specific to this one.
     static final String DEFAULT_TABLE_NAME = "startup-locks";
 
     static void main(String[] args) throws Exception {
@@ -76,10 +72,8 @@ public class App extends Application<AppConfiguration> {
                         .toList()));
     }
 
-    /**
-     * The owner name has no port, since ports are assigned dynamically after the lock is taken. The process id
-     * tells instances apart.
-     */
+    /// The owner name has no port, since ports are assigned dynamically after the lock is taken. The process id
+    /// tells instances apart.
     static String ownerName() {
         return APP_NAME + "-pid" + ProcessHandle.current().pid();
     }
