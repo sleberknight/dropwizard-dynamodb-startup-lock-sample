@@ -16,7 +16,7 @@ dynamoDb:
   region: us-east-1
 
 startupLock:
-  tableName: startup-lock-sample
+  tableName: startup-locks
 
   # Use a key of your own, not the default kiwi-startup-lock-<ip address>, so that this test cannot interfere with
   # real services that share the table

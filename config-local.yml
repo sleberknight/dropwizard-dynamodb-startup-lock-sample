@@ -17,8 +17,8 @@ dynamoDb:
   endpoint: http://localhost:8000
 
 startupLock:
-  # Left out, the table is startup-lock-sample (App.DEFAULT_TABLE_NAME), like a base application's default
-  # tableName: startup-lock-sample
+  # Left out, the table is startup-locks (App.DEFAULT_TABLE_NAME), like a base application's default
+  # tableName: startup-locks
 
   # Set explicitly because the default is based on this host's IP address, and some laptops resolve their own name to
   # 127.0.0.1, which is rejected because every host would share it
