@@ -133,7 +133,7 @@ Use `config-aws.yml`. It uses the default AWS credentials and region chains (an 
 `AWS_ACCESS_KEY_ID`, and so on). Create the table first, with a String partition key named `key` and no sort key:
 
 ```shell
-aws dynamodb create-table --table-name startup-lock-sample \
+aws dynamodb create-table --table-name startup-locks \
     --attribute-definitions AttributeName=key,AttributeType=S \
     --key-schema AttributeName=key,KeyType=HASH \
     --billing-mode PAY_PER_REQUEST

@@ -17,8 +17,14 @@ import java.util.Arrays;
 @Slf4j
 public class App extends Application<AppConfiguration> {
 
-    /** The lock table when the YAML does not name one, as a base application would supply it for every service. */
-    static final String DEFAULT_TABLE_NAME = "startup-lock-sample";
+    /** The name of this application, which is also the prefix of the owner name in the lock table. */
+    static final String APP_NAME = "startup-lock-sample";
+
+    /**
+     * The lock table when the YAML does not name one, as a base application would supply it for every service.
+     * It is shared by many applications, so unlike {@link #APP_NAME} it is not specific to this one.
+     */
+    static final String DEFAULT_TABLE_NAME = "startup-locks";
 
     public static void main(String[] args) throws Exception {
         new App().run(args);
@@ -26,7 +32,7 @@ public class App extends Application<AppConfiguration> {
 
     @Override
     public String getName() {
-        return "startup-lock-sample";
+        return APP_NAME;
     }
 
     @Override
@@ -75,6 +81,6 @@ public class App extends Application<AppConfiguration> {
      * tells instances apart.
      */
     static String ownerName() {
-        return "startup-lock-sample-pid" + ProcessHandle.current().pid();
+        return APP_NAME + "-pid" + ProcessHandle.current().pid();
     }
 }
