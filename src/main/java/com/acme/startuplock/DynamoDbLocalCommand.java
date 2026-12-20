@@ -43,7 +43,7 @@ public class DynamoDbLocalCommand extends ConfiguredCommand<AppConfiguration> {
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             try {
                 server.stop();
-            } catch (Exception ignored) {
+            } catch (Exception _) {
                 // shutting down anyway
             }
         }));
