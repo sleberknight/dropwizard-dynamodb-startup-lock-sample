@@ -16,8 +16,9 @@ This sample is built and run with Java 25, the version services use; the librari
 [SDKMAN](https://sdkman.io), `sdk env` in this directory switches to the JDK in `.sdkmanrc` (or it happens automatically
 with `sdkman_auto_env=true`).
 
-Run everything from this project's directory. `dynamodb-local` is a command built into this application's jar: it runs
-an in-memory DynamoDB Local, so there is nothing else to install and Docker is not needed.
+Run everything from this project's directory. `dynamodb-local` and `watch-lock` are commands built into this
+application's jar: the first runs an in-memory DynamoDB Local, so there is nothing else to install and Docker is not
+needed, and the second prints who holds the lock.
 
 1. Build it, once, in this project's directory (the one with this README and the sample's `pom.xml`). The library
    is downloaded from Maven Central. The jar is
@@ -35,7 +36,13 @@ an in-memory DynamoDB Local, so there is nothing else to install and Docker is n
    java -jar target/dropwizard-dynamodb-startup-lock-sample-0.1.0-SNAPSHOT.jar dynamodb-local config-local.yml
    ```
 
-3. In two or more other terminals, start instances at the same time, and watch them take the lock one at a time:
+3. In another terminal, watch the lock. It prints who holds it every 2 seconds (`-i 1` for every second):
+
+   ```shell
+   java -jar target/dropwizard-dynamodb-startup-lock-sample-0.1.0-SNAPSHOT.jar watch-lock config-local.yml
+   ```
+
+4. In two or more other terminals, start instances at the same time, and watch them take the lock one at a time:
 
    ```shell
    java -Ddw.startupDelay=6s -jar target/dropwizard-dynamodb-startup-lock-sample-0.1.0-SNAPSHOT.jar server config-local.yml
@@ -82,6 +89,8 @@ for i in 1 2 3; do
 done
 ```
 
+To watch the lock while they start, run `watch-lock` in another terminal first (see "Watching the lock" below).
+
 When they have all started, show what happened in order:
 
 ```shell
@@ -102,6 +111,33 @@ before it: 6 seconds of startup work, plus up to one second until the waiting in
 
 The instances keep running. Stop them with `kill %1 %2 %3` in the shell that started them (or `jobs`, then `fg` and
 Ctrl-C), then stop DynamoDB Local with Ctrl-C.
+
+## Watching the lock
+
+`watch-lock` reads the lock's row from the table every few seconds and prints one line, so you can see which instance
+holds the lock while the others wait. It uses the same YAML file as the instances, so it looks at the same table and
+lock key. It can be started before DynamoDB Local (it says it cannot reach DynamoDB until it is up), and it runs until
+you stop it with Ctrl-C:
+
+```shell
+java -jar target/dropwizard-dynamodb-startup-lock-sample-0.1.0-SNAPSHOT.jar watch-lock -i 1 config-local.yml
+```
+
+With two instances started together (`-Ddw.startupDelay=8s`), it printed this, shortened here. The version changes
+every 5 seconds because the holder's heartbeat renews the lease, so a version that stops changing means the holder
+has died; the lock becomes available 30 seconds after the last heartbeat:
+
+```
+16:00:21  not held
+16:00:26  held by startup-lock-sample-pid8645 (lease 30000 ms, version b3dc32e6)
+16:00:31  held by startup-lock-sample-pid8645 (lease 30000 ms, version 569a0b51)
+16:00:34  not held
+16:00:35  held by startup-lock-sample-pid8647 (lease 30000 ms, version f2ac3759)
+16:00:36  held by startup-lock-sample-pid8647 (lease 30000 ms, version c41a77ed)
+16:00:43  not held
+```
+
+It reads only the one row, with a `GetItem`, so it needs no permission to scan the table.
 
 ## Things to try
 
@@ -143,7 +179,7 @@ aws dynamodb create-table --table-name startup-locks \
     --billing-mode PAY_PER_REQUEST
 ```
 
-Then start the instances as above, with `config-aws.yml` and no DynamoDB Local. The IAM permissions needed are
+Then start the instances as above, with `config-aws.yml` and no DynamoDB Local; `watch-lock config-aws.yml` works too. The IAM permissions needed are
 `dynamodb:GetItem`, `PutItem`, `UpdateItem`, and `DeleteItem` on the table. `config-aws.yml` sets its own `lockKey`, so
 that a test does not interfere with real services that share a table; the default key is
 `kiwi-startup-lock-<ip address>`.
