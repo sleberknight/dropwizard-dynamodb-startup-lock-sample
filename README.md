@@ -12,6 +12,10 @@ one at a time.
 
 ## Quick start
 
+This sample is built and run with Java 25, the version services use; the libraries themselves only need Java 17. With
+[SDKMAN](https://sdkman.io), `sdk env` in this directory switches to the JDK in `.sdkmanrc` (or it happens automatically
+with `sdkman_auto_env=true`).
+
 Run everything from this project's directory. `dynamodb-local` is a command built into this application's jar: it runs
 an in-memory DynamoDB Local, so there is nothing else to install and Docker is not needed.
 
