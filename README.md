@@ -1,5 +1,7 @@
 ### Dropwizard DynamoDB Startup Lock Sample
 
+[![Build](https://github.com/sleberknight/dropwizard-dynamodb-startup-lock-sample/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/sleberknight/dropwizard-dynamodb-startup-lock-sample/actions/workflows/build.yml?query=branch%3Amain)
+
 A small Dropwizard application for trying out
 [dropwizard-dynamodb-startup-lock](https://github.com/kiwiproject/dropwizard-dynamodb-startup-lock) by running
 several instances at once, against DynamoDB Local (no Docker needed) or a real DynamoDB table.
