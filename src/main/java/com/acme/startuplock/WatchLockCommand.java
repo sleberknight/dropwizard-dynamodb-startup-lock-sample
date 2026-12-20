@@ -1,5 +1,9 @@
 package com.acme.startuplock;
 
+import static java.lang.String.valueOf;
+import static java.util.Objects.isNull;
+import static java.util.Objects.nonNull;
+
 import io.dropwizard.core.cli.ConfiguredCommand;
 import io.dropwizard.core.setup.Bootstrap;
 import net.sourceforge.argparse4j.inf.Namespace;
@@ -13,6 +17,7 @@ import software.amazon.awssdk.services.dynamodb.model.ResourceNotFoundException;
 
 import java.time.Duration;
 import java.time.LocalTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.Map;
 
@@ -42,6 +47,7 @@ public class WatchLockCommand extends ConfiguredCommand<AppConfiguration> {
     }
 
     @Override
+    @SuppressWarnings("java:S106")
     protected void run(Bootstrap<AppConfiguration> bootstrap,
                        Namespace namespace,
                        AppConfiguration configuration) throws Exception {
@@ -61,7 +67,9 @@ public class WatchLockCommand extends ConfiguredCommand<AppConfiguration> {
         try (var dynamoDb = DynamoDbClients.newClient(configuration.getDynamoDb())) {
             //noinspection InfiniteLoopStatement
             while (true) {
-                System.out.printf("%s  %s%n", LocalTime.now().format(TIME_FORMAT), describe(dynamoDb, tableName, lockKey));
+                var timestamp = LocalTime.now(ZoneId.systemDefault()).format(TIME_FORMAT);
+                var description = describe(dynamoDb, tableName, lockKey);
+                System.out.printf("%s  %s%n", timestamp, description);
                 Thread.sleep(Duration.ofSeconds(intervalSeconds));
             }
         }
@@ -97,10 +105,10 @@ public class WatchLockCommand extends ConfiguredCommand<AppConfiguration> {
     }
 
     private static String text(AttributeValue value) {
-        if (value == null) {
+        if (isNull(value)) {
             return "?";
         }
-        return value.s() != null ? value.s() : String.valueOf(value.n());
+        return nonNull(value.s()) ? value.s() : valueOf(value.n());
     }
 
     private static String abbreviate(String version) {
