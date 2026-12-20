@@ -18,6 +18,10 @@ updates:
     assignees:
       - "sleberknight"
     open-pull-requests-limit: 10
+    ignore:
+      # Pinned in pom.xml to the version DynamoDB Local itself declares, so that dependency convergence passes.
+      # Bumping it on its own breaks the build, so it is only changed by hand along with DynamoDB Local.
+      - dependency-name: "org.partiql:partiql-ir-generator-runtime"
     cooldown:
       default-days: 5
       semver-patch-days: 5
