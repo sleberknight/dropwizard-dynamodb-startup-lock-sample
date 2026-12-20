@@ -40,6 +40,7 @@ public class App extends Application<AppConfiguration> {
                 config -> DynamoDbClients.newClient(config.getDynamoDb())));
 
         bootstrap.addCommand(new DynamoDbLocalCommand());
+        bootstrap.addCommand(new WatchLockCommand());
     }
 
     @Override
