@@ -65,7 +65,11 @@
                 <version>${dynamodb-local.version}</version>
             </dependency>
 
-            <!-- DynamoDB Local depends on two versions of this; use the one it declares directly, for convergence -->
+            <!--
+                DynamoDB Local depends on two versions of this; use the one it declares directly, for convergence.
+                Dependabot is told to ignore it (see .github/dependabot.yml): change it by hand along with the
+                DynamoDB Local version.
+            -->
             <dependency>
                 <groupId>org.partiql</groupId>
                 <artifactId>partiql-ir-generator-runtime</artifactId>
