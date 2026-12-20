@@ -6,7 +6,7 @@ import static java.util.Objects.nonNull;
 import java.net.URI;
 
 /// Which DynamoDB the sample talks to. With an `endpoint` (for example `http://localhost:8000`) it talks
-/// to DynamoDB Local, using made-up credentials. Without one it talks to real AWS, using the default region and
+/// to DynamoDB Local, using made-up credentials. Without one, it talks to real AWS, using the default region and
 /// credentials chains, except that the region can be set here.
 ///
 /// @param endpoint the DynamoDB Local endpoint, or null for real AWS

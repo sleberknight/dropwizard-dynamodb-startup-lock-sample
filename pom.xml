@@ -172,7 +172,7 @@
         <plugins>
             <!--
                 Not a shaded jar: DynamoDB Local's native SQLite libraries are not jars, so they cannot be shaded.
-                Instead the dependencies are copied into target/lib, which the jar's manifest refers to, so
+                Instead, the dependencies are copied into target/lib, which the jar's manifest refers to, so
                 "java -jar target/dropwizard-dynamodb-startup-lock-sample-0.1.0-SNAPSHOT.jar" works as usual.
             -->
             <plugin>
