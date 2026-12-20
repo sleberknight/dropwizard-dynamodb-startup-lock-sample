@@ -1,5 +1,8 @@
 package com.acme.startuplock;
 
+import static java.util.Objects.isNull;
+import static java.util.Objects.nonNull;
+
 import java.net.URI;
 
 /**
@@ -13,12 +16,12 @@ import java.net.URI;
 public record DynamoDbSettings(URI endpoint, String region) {
 
     public DynamoDbSettings {
-        if (region == null || region.isBlank()) {
+        if (isNull(region) || region.isBlank()) {
             region = "us-east-1";
         }
     }
 
     boolean local() {
-        return endpoint != null;
+        return nonNull(endpoint);
     }
 }

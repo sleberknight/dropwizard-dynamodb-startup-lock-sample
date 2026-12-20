@@ -26,7 +26,7 @@ public class App extends Application<AppConfiguration> {
      */
     static final String DEFAULT_TABLE_NAME = "startup-locks";
 
-    public static void main(String[] args) throws Exception {
+    static void main(String[] args) throws Exception {
         new App().run(args);
     }
 
@@ -40,7 +40,7 @@ public class App extends Application<AppConfiguration> {
         // Added before anything that does startup work, so the lock is taken before that work starts
         bootstrap.addBundle(new StartupLockBundle<>(
                 config -> config.getStartupLock().withTableNameIfMissing(DEFAULT_TABLE_NAME),
-                config -> ownerName(),
+                _ -> ownerName(),
                 config -> DynamoDbClients.newClient(config.getDynamoDb())));
 
         bootstrap.addCommand(new DynamoDbLocalCommand());
@@ -61,7 +61,7 @@ public class App extends Application<AppConfiguration> {
             }
         });
 
-        // Only so that Dropwizard does not log its "no healthchecks" banner, which would clutter the logs
+        // Only so that Dropwizard does not log its "no health checks" banner, which would clutter the logs
         environment.healthChecks().register("sample", new HealthCheck() {
             @Override
             protected Result check() {
