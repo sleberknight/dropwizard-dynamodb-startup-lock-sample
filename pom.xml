@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.kiwiproject</groupId>
         <artifactId>kiwi-parent</artifactId>
-        <version>3.0.47</version>
+        <version>3.0.48</version>
     </parent>
 
     <artifactId>dropwizard-dynamodb-startup-lock-sample</artifactId>
@@ -19,7 +19,7 @@
     </description>
 
     <properties>
-        <kiwi-bom.version>3.3.7</kiwi-bom.version>
+        <kiwi-bom.version>3.3.8</kiwi-bom.version>
         <aws-sdk.version>2.60.4</aws-sdk.version>
         <log4j.version>2.26.1</log4j.version>
         <dynamodb-startup-lock.version>0.2.0</dynamodb-startup-lock.version>
